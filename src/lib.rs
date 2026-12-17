@@ -161,6 +161,10 @@ pub trait EdgesStore: Send + Sync {
     fn put_edges(&self, edges: &TrackEdges) -> Result<(), StoreError>;
     /// An imagery tile as the server sent it. For most sources (z, x, y) is a web-mercator tile;
     /// for "wal" it is a 4 x 4 tile block, (x, y) its top-left tile.
+    ///
+    /// Stable limits a store may build its keys on (lsm-kv packs them into 16 bytes):
+    /// `source` is at most 7 ASCII characters and never changes for a source; z is at most 24,
+    /// so x and y are below 2^24.
     fn get_tile(&self, source: &str, z: u8, x: u32, y: u32) -> Result<Option<Vec<u8>>, StoreError>;
     /// Called from the download workers only (at most [`Options::workers`] at a time).
     fn put_tile(&self, source: &str, z: u8, x: u32, y: u32, bytes: &[u8])

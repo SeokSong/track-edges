@@ -518,6 +518,19 @@ mod tests {
     }
 
     #[test]
+    fn ids_and_zooms_fit_the_store_keys() {
+        // promised in EdgesStore::get_tile: lsm-kv's 16-byte tile keys depend on it
+        for s in SOURCES.iter() {
+            assert!(
+                !s.id.is_empty() && s.id.len() <= 7 && s.id.is_ascii(),
+                "{}",
+                s.id
+            );
+            assert!(s.zoom <= 24, "{} zoom {}", s.id, s.zoom);
+        }
+    }
+
+    #[test]
     fn coverage_boxes() {
         let at = |lat, lon| {
             SOURCES
