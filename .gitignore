@@ -5,3 +5,7 @@ __pycache__/
 
 # private notes from chats, never committed
 /md-notes/
+
+# spike downloads and results, rebuilt by the scripts
+/cache/
+/out/
