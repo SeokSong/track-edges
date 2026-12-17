@@ -9,3 +9,6 @@ __pycache__/
 # spike downloads and results, rebuilt by the scripts
 /cache/
 /out/
+
+# Rust build output
+/target/
